@@ -1,0 +1,7 @@
+build/
+__pycache__/
+sourcemap.json
+.env*
+*.key
+*.pem
+*.log
