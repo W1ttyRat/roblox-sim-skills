@@ -49,6 +49,7 @@ Otherwise start at stage 1.
 - **When the owner says it is fine,** note that in `PROGRESS.md`, commit, and start the next session yourself, without asking again. This rule is the owner's request for it.
   It must be a new, independent session: not a subagent, not a fork of this one, and not only a proposal card. In the Claude desktop app: `start_session` with
   `initiation` "user_asked", `context` "fresh", `use_worktree` false. Prompt: read this skill's `SKILL.md` (give its full path) and `PROGRESS.md`, then do the step under "Next", named in one line.
+  Right after that call `detach_session` with the id it returned, or the app nests it under this one as a side session.
   Then stop working here, since only one session may use the folder and Studio. Link the new session in one line. Without such a tool, tell the owner to start one with `/sim-game`.
   Do not start one while the owner wants changes, a question is open or something is not committed.
 - `PROGRESS.md` stays under one page: stage, what is done, what was checked and how, what nobody has tested, decisions with their reason, next step.
