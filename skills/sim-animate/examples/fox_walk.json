@@ -1,0 +1,9 @@
+{
+ "name": "FoxWalk", "rig": "own", "model": "build/models/Fox.blend", "seconds": 0.6, "loop": true, "priority": "Movement",
+ "keys": [
+  {"t": 0, "pose": {"Body": {"turn": [0, 0, 0], "move": [0, -0.06, 0]}, "Head": [0, 0, 0], "Tail": [0, -14, 0], "FrontRight": {"turn": [26, 0, 0], "move": [0, 0, 0]}, "BackLeft": {"turn": [26, 0, 0], "move": [0, 0, 0]}, "FrontLeft": [-26, 0, 0], "BackRight": [-26, 0, 0]}},
+  {"t": 0.15, "pose": {"Body": {"turn": [0, 0, 3], "move": [0, 0.02, 0]}, "Head": [-4, 0, -3], "FrontRight": {"turn": [0, 0, 0]}, "BackLeft": {"turn": [0, 0, 0]}, "FrontLeft": {"turn": [0, 0, 0], "move": [0, 0.18, 0]}, "BackRight": {"turn": [0, 0, 0], "move": [0, 0.18, 0]}}},
+  {"t": 0.3, "pose": {"Body": {"turn": [0, 0, 0], "move": [0, -0.06, 0]}, "Head": [2, 0, 0], "Tail": [0, 14, 0], "FrontRight": [-26, 0, 0], "BackLeft": [-26, 0, 0], "FrontLeft": {"turn": [26, 0, 0], "move": [0, 0, 0]}, "BackRight": {"turn": [26, 0, 0], "move": [0, 0, 0]}}},
+  {"t": 0.45, "pose": {"Body": {"turn": [0, 0, -3], "move": [0, 0.02, 0]}, "Head": [-4, 0, 3], "FrontLeft": {"turn": [0, 0, 0]}, "BackRight": {"turn": [0, 0, 0]}, "FrontRight": {"turn": [0, 0, 0], "move": [0, 0.18, 0]}, "BackLeft": {"turn": [0, 0, 0], "move": [0, 0.18, 0]}}}
+ ]
+}

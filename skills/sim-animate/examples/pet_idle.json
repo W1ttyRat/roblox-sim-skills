@@ -1,0 +1,16 @@
+{
+ "name": "PetIdle", "rig": "own", "seconds": 1.6, "loop": true, "priority": "Idle",
+ "parts": {
+  "Root": {"size": [0.2, 0.2, 0.2]},
+  "Body": {"parent": "Root", "center": [0, 1, 0], "size": [1.6, 1.6, 2]},
+  "Head": {"parent": "Body", "joint": [0, 1.6, -0.8], "center": [0, 0.5, -0.4], "size": [1.4, 1.2, 1.2]},
+  "Tail": {"parent": "Body", "joint": [0, 1.2, 1], "center": [0, 0.2, 0.5], "size": [0.4, 0.4, 1.2]}
+ },
+ "keys": [
+  {"t": 0, "pose": {"Body": {"move": [0, 0, 0]}, "Head": [0, 0, 0], "Tail": [0, -30, 0]}},
+  {"t": 0.4, "pose": {"Tail": [0, 30, 0]}},
+  {"t": 0.8, "pose": {"Body": {"move": [0, 0.18, 0]}, "Tail": [0, -30, 0]}},
+  {"t": 0.95, "pose": {"Head": [-8, 0, 6]}},
+  {"t": 1.2, "pose": {"Tail": [0, 30, 0]}}
+ ]
+}

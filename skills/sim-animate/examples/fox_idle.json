@@ -1,0 +1,10 @@
+{
+ "name": "FoxIdle", "rig": "own", "model": "build/models/Fox.blend", "seconds": 2.4, "loop": true, "priority": "Idle",
+ "keys": [
+  {"t": 0, "pose": {"Body": {"move": [0, 0, 0]}, "FrontRight": {"move": [0, 0, 0]}, "FrontLeft": {"move": [0, 0, 0]}, "BackRight": {"move": [0, 0, 0]}, "BackLeft": {"move": [0, 0, 0]}, "Head": [0, 0, 0], "Tail": [0, -16, 0]}},
+  {"t": 0.6, "pose": {"Body": {"move": [0, -0.06, 0]}, "FrontRight": {"move": [0, 0.06, 0]}, "FrontLeft": {"move": [0, 0.06, 0]}, "BackRight": {"move": [0, 0.06, 0]}, "BackLeft": {"move": [0, 0.06, 0]}, "Head": [-3, 0, 0], "Tail": [0, 16, 0]}},
+  {"t": 1.2, "pose": {"Body": {"move": [0, 0, 0]}, "FrontRight": {"move": [0, 0, 0]}, "FrontLeft": {"move": [0, 0, 0]}, "BackRight": {"move": [0, 0, 0]}, "BackLeft": {"move": [0, 0, 0]}, "Head": [2, 14, 7], "Tail": [0, -16, 0]}},
+  {"t": 1.7, "pose": {"Head": [0, 14, 7]}},
+  {"t": 1.8, "pose": {"Body": {"move": [0, -0.06, 0]}, "FrontRight": {"move": [0, 0.06, 0]}, "FrontLeft": {"move": [0, 0.06, 0]}, "BackRight": {"move": [0, 0.06, 0]}, "BackLeft": {"move": [0, 0.06, 0]}, "Tail": [0, 16, 0]}}
+ ]
+}

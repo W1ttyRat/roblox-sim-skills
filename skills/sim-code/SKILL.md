@@ -28,6 +28,7 @@ Only what players never see. Look, windows, rules and numbers are written new fo
 | `tools/check.py` | syntax, Roblox types and all tests in seconds, without Studio. Run it after every change |
 | `tools/sync.py` | puts `src` into the open place and removes scripts whose file is gone |
 | `tools/studio.py` | drives Studio: run Luau, play, click, take pictures. `schema 'null'` lists its tools |
+| `client/Sfx.luau`, `shared/Sounds.luau`, `tools/sounds.py` | plays sounds by name; the list, made by the tool; finds free sounds and measures them in Studio (see sim-effects) |
 | `tools/build.py`, `upload.py` | a place file from code alone; pictures to ids in `assets.json` |
 
 ## Structure
@@ -62,7 +63,7 @@ Fill in the real path of the skills folder. This is what brings the skills back 
 Roblox simulator. `DESIGN.md` holds decisions, `PROGRESS.md` the state, `src/shared` all numbers. Go on with `/sim-game`.
 After each code change: `py tools/check.py`. Look at pictures from Studio before saying that something looks right.
 Before work of a kind, read its skill in <skills folder>: `sim-code` code, saves, remotes, purchases; `sim-economy` numbers, odds, shop;
-`sim-look` world, light, models; `sim-effects` effects, sound, reveals; `sim-ui` windows, HUD; `sim-check` testing, publishing. Only the one you need.
+`sim-look` world, light; `sim-model` pets and props with Blender; `sim-animate` animations with Blender; `sim-effects` effects, sound, reveals; `sim-ui` windows, HUD; `sim-check` testing, publishing. Only the one you need.
 Only one session uses Studio at a time.
 ```
 
