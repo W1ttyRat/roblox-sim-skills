@@ -44,15 +44,24 @@ def triple(v, what):
     return v
 
 
+def known(entry, allowed, what):
+    if not isinstance(entry, dict):
+        sys.exit(f"{what}: must be an object, got {entry}")
+    if entry.keys() - allowed:
+        sys.exit(f"{what}: unknown {', '.join(sorted(entry.keys() - allowed))}")
+
+
 def load(file):
     """Reads the spec. Gives it back with the rig and, per part, a list of (time, angles, offset, ease)."""
     spec = json.loads(pathlib.Path(file).read_text(encoding="utf8"))
+    known(spec, {"name", "seconds", "loop", "priority", "rig", "model", "parts", "plant", "markers", "keys"}, "spec")
     rig = dict(R15) if spec.get("rig", "r15") == "r15" else {}
     if "model" in spec:
         if rig or "parts" in spec:
             sys.exit("a model brings its own parts: set rig to own and leave parts out")
         rig = from_model(spec["model"])
     for name, p in spec.get("parts", {}).items():
+        known(p, {"parent", "joint", "center", "size"}, name)
         rig[name] = (p.get("parent"), triple(p.get("joint", [0, 0, 0]), name), triple(p.get("center", [0, 0, 0]), name), triple(p["size"], name))
     done = set()
     for name, (parent, *_) in rig.items():
@@ -66,6 +75,7 @@ def load(file):
         sys.exit("plant needs the r15 rig and holds Right, Left or both")
     seconds, tracks, last = spec["seconds"], {}, -1
     for key in spec["keys"]:
+        known(key, {"t", "ease", "pose"}, "key")
         t, ease = key["t"], key.get("ease", "smooth")
         if not last < t <= seconds or ease not in EASE:
             sys.exit(f"key at {t}: times must rise from 0 to {seconds}, ease must be one of {' '.join(EASE)}")
@@ -76,6 +86,7 @@ def load(file):
             if part in [side + leg for side in planted for leg in ("UpperLeg", "LowerLeg")]:
                 sys.exit(f"key at {t}: {part} follows its planted foot, move the foot instead")
             pose = pose if isinstance(pose, dict) else {"turn": pose}
+            known(pose, {"turn", "move"}, f"key at {t}: {part}")
             track = tracks.setdefault(part, [])
             if not track and t > 0:
                 track.append((0, (0, 0, 0), (0, 0, 0), "smooth"))

@@ -64,6 +64,7 @@ from blender.org. Write the path into the game's `CLAUDE.md`.
 - Connect a marker once per track. Markers start sound and effects only; the server counts the hit by its own clock.
 - A hit stop is `AdjustSpeed(0)`. Remember the speed only if it is not stopped already.
 
+After a change to the tool: `py tools/test_animate.py "<blender.exe>"`.
 Finished when it was seen on the real rig in Studio while standing, walking and jumping. Pictures from Blender are not proof.
 
 Sources: own tool; rules on timing, poses and playback partly from roblox-animation by [SyphoDev](https://www.youtube.com/@SyphoDev), own terms. See NOTICE.md of the repository.
