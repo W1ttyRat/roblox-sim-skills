@@ -35,6 +35,7 @@ CASES = [
     case("touches nothing", 0, size=[2.25, 2, 2], parts={"A": {"shapes": [wood]}, "B": {"shapes": [{**ball, "at": [1.15, 1, 0]}]}}),
     case("is hidden inside", 0, parts={"A": {"shapes": [wood, {**ball, "at": [0, 1, 0]}]}}),
     case("flickers with", 0, parts={"A": {"shapes": [wood, {"shape": "box", "color": "gold", "size": [1, 1, 1], "at": [0, 1.5, 0]}]}}),
+    case("B, shape 1 touches nothing", 0, size=[6, 2, 2], parts={"A": {"joint": [2, 1, 0], "shapes": [{**wood, "at": [2, 1, 0]}]}, "B": {"mirror": "A"}, "C": {"mirror": "B"}}),  # C is back at A
     ("MODEL Fox", 0, json.loads((examples / "fox.json").read_text(encoding="utf8"))),
     ("MODEL Chest", 0, json.loads((examples / "chest.json").read_text(encoding="utf8"))),
 ]

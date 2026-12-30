@@ -59,7 +59,7 @@ def load(file, palette_file):
             if p["mirror"] not in parts:
                 sys.exit(f"{name}: {p['mirror']} must be listed before it")
             twin = parts[p["mirror"]]
-            p = {**twin, "parent": p.get("parent", twin.get("parent")), "flip": True, "joint": [-twin["joint"][0], *twin["joint"][1:]]}
+            p = {**twin, "parent": p.get("parent", twin.get("parent")), "flip": not twin.get("flip"), "joint": [-twin["joint"][0], *twin["joint"][1:]]}
         else:
             known(p, {"shapes"}, {"parent", "joint", "melt"}, name)
             p = {**p, "joint": numbers(p.get("joint", [0, 0, 0]), 3, f"{name} joint")}
@@ -416,16 +416,17 @@ def draw(spec, objects, file):
         bpy.context.object.hide_render = True
         avatar.append(bpy.context.object)
 
-    def shot(turn, tilt, zoom=0.85, folder=tempfile.mkdtemp()):
+    def shot(turn, tilt, zoom=1.02):
         """turn 0 looks at the front, 90 at the right side of the model."""
         a, e = math.radians(turn), math.radians(tilt)
         way = TO_BLENDER.to_3x3() @ Vector((math.sin(a) * math.cos(e), math.sin(e), -math.cos(a) * math.cos(e)))
         camera.location, camera.rotation_euler = middle + way * size * 4, (-way).to_track_quat("-Z", "Y").to_euler()
         camera.data.clip_end = size * 20
         camera.data.ortho_scale = size * zoom
-        scene.render.filepath = str(pathlib.Path(folder) / "shot.png")
-        bpy.ops.render.render(write_still=True)
-        return pixels(scene.render.filepath)
+        with tempfile.TemporaryDirectory() as folder:
+            scene.render.filepath = str(pathlib.Path(folder) / "shot.png")
+            bpy.ops.render.render(write_still=True)
+            return pixels(scene.render.filepath)
 
     def ground(picture):
         cover = picture[:, :, 3:]
