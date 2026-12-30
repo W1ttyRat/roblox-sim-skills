@@ -11,7 +11,7 @@ Instance = { new = function(class)
 		table.insert(groups, {})
 		return groups[#groups]
 	end
-	local made = { ClassName = class, Ended = event(), Destroying = event() }
+	local made = { ClassName = class, IsLoaded = true, Ended = event(), Destroying = event() }
 	function made:Play() self.playing = true end
 	function made:Destroy() self.Destroying:fire() end
 	return made
@@ -56,4 +56,15 @@ first:Destroy()
 assert(music.Volume < 0.1, "music came back too early")
 second.Ended:fire()
 assert(music.Volume == 0.25, "music did not come back")
+
+-- A sound that cannot load gives the music back
+clock.now += 1
+Sfx.play("testBig").IsLoaded = false
+assert(music.Volume < 0.1, "music did not step back")
+finish(6)
+assert(music.Volume == 0.25, "a broken sound holds the music down")
+
+-- Loops at several places may start in one moment
+Sounds.testHum = entry({ 5 }, { loop = true })
+assert(Sfx.play("testHum") and Sfx.play("testHum"), "the second loop stays silent")
 print("sounds ok")

@@ -8,6 +8,7 @@ local TweenService = game:GetService("TweenService")
 local Sounds = require(ReplicatedStorage.Shared.Sounds)
 
 local TOGETHER = 0.04 -- seconds in which the same sound plays only once, or twenty coins become a bang
+local PATIENCE = 5 -- seconds a sound may take to load
 local DUCK = 0.3 -- of the music that is left under a big sound
 
 local groups: { [string]: SoundGroup } = {}
@@ -48,7 +49,7 @@ function Sfx.play(name: string, where: Instance?, pitch: number?): Sound?
 		return nil
 	end
 	local now = os.clock()
-	if now - (lastTime[name] or -1) < TOGETHER then
+	if not entry.loop and now - (lastTime[name] or -1) < TOGETHER then
 		return nil
 	end
 	lastTime[name] = now
@@ -76,6 +77,12 @@ function Sfx.play(name: string, where: Instance?, pitch: number?): Sound?
 		sound:Destroy()
 	end)
 	sound:Play()
+	-- a sound that cannot load never ends, and would hold the music down for good
+	task.delay(PATIENCE, function()
+		if not sound.IsLoaded then
+			sound:Destroy()
+		end
+	end)
 	return sound
 end
 

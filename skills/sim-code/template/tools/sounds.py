@@ -136,11 +136,10 @@ def find(names):
         if takes:
             have[name] = takes
         else:
-            have.pop(name, None)
             empty.append(name)
     write(wish, have)
     if empty:
-        sys.exit(f"FAILED, still silent: {' '.join(empty)}. Try other words or another length")
+        sys.exit(f"FAILED, nothing found for: {' '.join(empty)}. Earlier choices stay. Try other words or another length")
 
 
 def hear(names):
