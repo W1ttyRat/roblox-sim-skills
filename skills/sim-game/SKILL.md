@@ -24,6 +24,8 @@ Read one only when its stage begins, and its references only when it says so. Ne
 | sim-economy | prices, odds, luck, rebirth, pace, Robux items |
 | sim-look | art direction, world, light, where models and pictures come from |
 | sim-effects | game feel, particles, reveals, camera, sound |
+| sim-model | pets, creatures and props built with Blender, with palette, checks and joints |
+| sim-animate | animations with Blender: tool swings, characters, pets, chests, machines |
 | sim-ui | HUD, windows, phone, onboarding |
 | sim-check | testing, judging, private publish, icon and thumbnails |
 
@@ -37,9 +39,9 @@ Otherwise start at stage 1.
 2. **Setup** (sim-code). Repository, template, tools, project `CLAUDE.md`, first commit. The owner creates the empty private experience if you cannot.
 3. **Grey loop** (sim-code, sim-economy). The whole loop with plain blocks: act, get, place, earn, buy, next zone, save. Numbers pass the pace test.
    Then play it. If the main action is not fun with grey blocks and one sound, change the action now. Graphics will not save it.
-4. **Beauty corner** (sim-look, sim-effects, sim-ui). Finish ONE small spot, ONE item, ONE reveal and ONE window to release quality and compare
+4. **Beauty corner** (sim-look, sim-model, sim-animate, sim-effects, sim-ui). Finish ONE small spot, ONE item, the main action's animation, ONE reveal and ONE window to release quality and compare
    the pictures with the reference games of the design. This sets the bar. Do not build the rest before it holds.
-5. **Everything** (the same three). All zones, items, windows, effects, sounds, onboarding, reasons to come back, Robux items without ids.
+5. **Everything** (the same five). All zones, items, windows, effects, sounds, onboarding, reasons to come back, Robux items without ids.
 6. **Check** (sim-check). All tests, all judging lists, fix the weakest points, private publish after the owner's yes, icon and thumbnail drafts.
 
 ## Rules

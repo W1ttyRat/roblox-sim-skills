@@ -6,13 +6,13 @@ Ask the owner before installing a program. Uploads to Roblox are permanent and c
 | Need | First choice | Why |
 |---|---|---|
 | Buildings, fences, machines, blocky things | Luau kit functions | free, exact, easy to change, one style |
-| Trees, rocks, creatures, tools, hero things | Blender by script | real curves and bevels, still under control |
+| Pets, creatures, props, tools, hero things | Blender by script, skill sim-model | real curves and bevels, still under control |
 | A quick unusual prop | Studio's `generate_mesh`, `generate_procedural_model` | no installation; judge from all sides, throw away most |
 | Common props | a CC0 pack in ONE style (Kenney, KayKit, Quaternius) | consistent and clean |
 | Surfaces, sky | Studio's `generate_material`, ambientCG, Poly Haven | tileable |
 | Icons | rendered from the game's own models in Blender | matches the game better than any icon set |
 | Characters on cards, store pictures | an image generator the owner uses, then cut out | best for painted 2D |
-| Sounds | Creator Store library by id | licensed for Roblox, no upload |
+| Sounds | Creator Store library by id, `py tools/sounds.py` | licensed for Roblox, no upload |
 
 ## Open source programs
 | Program | Licence | For | Use from here |
@@ -48,16 +48,12 @@ author in the game's description. Freesound: differs per sound, take CC0 only. N
 **Creator Store models:** insert into an empty test place first. List every descendant. Delete all scripts, remotes, sounds and hidden parts, whatever the
 description says, unless a script was read line by line. Fix scale, colours and collision to the style sheet.
 
-## Recipe for Blender by script
-1. One Python file per family, with size, seed and colours as parameters, kept in `art/blender`. It builds from an empty scene each time.
-2. Shapes from cubes, cylinders, icospheres and curves; bevel (1 to 3 segments), a little noise, `shade_smooth` with sharp edges by angle. Silhouette first, detail last.
-3. Colour by one shared palette texture (small squares, UVs of a face on one square). All models then share one texture, and a colour change is one file.
-   Darker towards the ground with a second row of the palette.
-4. Apply all transforms, origin at the bottom centre, normals outside, closed meshes with volume. Roblox allows 20,000 triangles per mesh; aim for 200 to 1,500 for props, up to
-   5,000 for a hero. Moving parts are objects of their own.
-5. Render front, side and a view from above at 512 px. **Look at the pictures** and compare with the references before exporting. Expect three rounds.
-6. Export `.fbx` or `.glb`, import with Studio's 3D Importer, check the size in studs against an avatar. Meshes that repeat stay one asset id.
-7. Icons: same scene, transparent background, one camera and light for all, 512 px, shown with an outline in the UI.
+## Blender by script
+Pets, creatures and props are made with the skill sim-model, `../../sim-model/SKILL.md`: one JSON file per thing, one palette for the whole game, checks, pictures, files for Studio.
+For shapes it cannot make (terrain pieces, trees with many leaves) write a script of your own with the same rules: apply all transforms, origin at the bottom centre, closed meshes, colours by UVs
+on the same palette picture, look at rendered pictures before the export. Meshes that repeat stay one asset id.
+
+Icons: open the `.blend` of the model, transparent background, one camera and light for all, 512 px, shown with an outline in the UI.
 
 ## AI pictures
 Write one style text and keep it word for word for the whole set. Vary subject, pose and two main colours. Make the hardest three first and show them to the owner. Keep prompt and seed.

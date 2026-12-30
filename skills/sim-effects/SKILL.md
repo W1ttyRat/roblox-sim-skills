@@ -8,6 +8,8 @@ disable-model-invocation: true
 # Feel, effects and sound
 
 ## The main action first
+Its movement, and that of chests, pets and machines, is made with Blender: skill sim-animate, `../sim-animate/SKILL.md`. Tween only simple things.
+
 It happens thousands of times, so it gets the most work. Write its timeline in milliseconds and give every step an answer from the game:
 
 | Step | Within | Give at least two of |
@@ -27,6 +29,7 @@ It happens thousands of times, so it gets the most work. Write its timeline in m
 ## Effects
 1. Write one sentence: what should the player see and feel?
 2. Plan phases and layers with [design.md](references/design.md). Its fighting elements are examples.
+   Before building, read [craft.md](references/craft.md): settings of good packs, timelines, traps, and flipbooks (dust, rings, shards, slashes, stars) made with Blender.
 3. Build from pooled helpers on the client. Everything ends by itself and follows the settings for graphics, flashes and shaking.
 4. Take pictures at start, peak and end, PC and phone size, in a bright and a dark place. Look at them.
 5. Judge with [review.md](references/review.md), fix the weakest point, repeat. Not seen means not done.
@@ -56,9 +59,20 @@ A reveal is a small film: question, tension, answer, afterglow.
 - List per action and window: press, hit, result, error, buy, upgrade, reward, ambience per zone, music. A silent button feels broken.
 - One family of sounds: decide wood, glass, toy or metal and stay there. Two layers for big hits: a bright start and a low body.
 - UI and rewards play flat (in `SoundService`), the world plays in 3D. Volume up to 1; music clearly under effects and lower during a reveal.
+- **Find them with the template's tool**, no upload and no key needed. Write `art/sounds.json`, one entry for each thing that needs a sound, with Studio open run `py tools/sounds.py find`:
+  ```json
+  { "hitRock": { "find": ["stone hit", "rock impact"], "seconds": [0.1, 1.2] },
+    "revealRare": { "find": ["magic reveal"], "seconds": [2, 8], "takes": 1, "ducks": true, "not": ["remix"] },
+    "zoneMeadow": { "find": ["birds ambience"], "seconds": [20, 300], "group": "Ambience", "loop": true, "volume": 0.2 } }
+  ```
+  It measures every candidate in Studio, because the lengths in the store are often wrong, keeps up to 3 takes and writes `Sounds.luau`. Groups: Effects, Interface, Ambience, Music.
+  `ids` names sounds chosen by hand, `ducks` lowers the music meanwhile. Names with too little in common are thrown away; if one stays silent, try other words.
+- Read the printed names and makers. "Free" is what the uploader says: leave out sounds from films, games and known songs. Roblox's own come first.
+- `py tools/sounds.py hear` plays all chosen ones in Studio. Let the owner listen, then replace what does not fit.
+- In the game: `Sfx.play("hitRock", part, pitch)` from `client/Sfx.luau`, `Sfx.setVolume(group, 0 to 1)` for the settings, `Sfx.preload()` at joining. No ids anywhere else.
 - Cut silence at the start of a file, or it sounds late. Every upload belongs to one account and must be allowed for this game, or others hear nothing.
 - Settings: music, effects, fewer flashes, less shaking. Saved.
 
 Nobody can judge sound from code. Say that it was not heard, and ask the owner to listen on speakers and a phone.
 
-Sources: own rules, effekseer-vfx-skill, roblox-brain and roblox-suite (all MIT). See NOTICE.md of the repository.
+Sources: own rules, effekseer-vfx-skill, roblox-brain and roblox-suite (all MIT), craft.md and the way to find sounds after roblox-vfx and roblox-sfx by SyphoDev (own terms). See NOTICE.md of the repository.
